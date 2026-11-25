@@ -21,6 +21,16 @@ class TestTryCatch:
                 out("Please enter a valid number.")
         """, ["abc"]) == "Please enter a valid number."
 
+    @pytest.mark.parametrize("catch", ["catch ValueError:", "catch:"])
+    def test_end_of_input_is_not_caught_as_bad_input(self, catch):
+        error = fails(f"""
+            try:
+                number = integer(in())
+            {catch}
+                out("Please enter a valid number.")
+        """)
+        assert error.error_name == "InputExhaustedError"
+
     def test_the_body_runs_when_nothing_goes_wrong(self):
         assert run("""
             try:

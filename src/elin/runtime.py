@@ -13,6 +13,7 @@ from typing import Any, Callable, Iterator, Optional, Protocol
 from .errors import (
     ElinError,
     ElinIndexError,
+    ElinInputExhaustedError,
     ElinNameError,
     ElinTypeError,
     ElinValueError,
@@ -402,7 +403,7 @@ class ConsoleIO:
         try:
             return input()
         except EOFError:
-            raise ElinValueError(
+            raise ElinInputExhaustedError(
                 "The program asked for input, but there is none left.",
                 hint="Type a value, or check the loop that keeps reading.",
             )
@@ -424,7 +425,7 @@ class ScriptedIO:
 
     def read_line(self) -> str:
         if not self.inputs:
-            raise ElinValueError(
+            raise ElinInputExhaustedError(
                 "The program asked for input, but there is none left.",
                 hint="Provide more input lines, or check the loop that keeps reading.",
             )

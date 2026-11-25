@@ -18,6 +18,7 @@ from .errors import (
     CATCHABLE,
     ElinError,
     ElinIndexError,
+    ElinInputExhaustedError,
     ElinNameError,
     ElinRuntimeError,
     ElinTypeError,
@@ -413,6 +414,8 @@ class Interpreter:
         try:
             self.execute_block(node.body)
         except ElinError as error:
+            if isinstance(error, ElinInputExhaustedError):
+                raise  # the program cannot answer its own missing input, so no catch applies
             for clause in node.catches:
                 wanted = CATCHABLE[clause.error_name] if clause.error_name else ElinError
                 if isinstance(error, wanted):

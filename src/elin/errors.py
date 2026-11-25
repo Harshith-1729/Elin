@@ -75,6 +75,16 @@ class ElinRuntimeError(ElinError):
     error_name = "RuntimeError"
 
 
+class ElinInputExhaustedError(ElinError):
+    """The program asked for input and there is none left.
+
+    Not listed in CATCHABLE: the program cannot supply the missing answer
+    itself, so no catch clause (not even a bare ``catch:``) may handle it.
+    """
+
+    error_name = "InputExhaustedError"
+
+
 #: The names a ``catch`` clause may use. "Error" catches everything.
 CATCHABLE: dict[str, type[ElinError]] = {
     "Error": ElinError,
