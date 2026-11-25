@@ -1,0 +1,14 @@
+# else if, and both ways of writing a comparison.
+score = integer(in("Score out of 100: "))
+
+if score is at least 90:
+    out("A")
+else if score >= 80:
+    out("B")
+else if score >= 70:
+    out("C")
+else:
+    out("Try again")
+
+if score is at least 50 and score is less than 80:
+    out("A solid pass.")

@@ -1,0 +1,33 @@
+# Types, fields and methods.
+type Person:
+    name: string
+    age: integer
+
+    function greet():
+        out("Hello, " + name)
+
+    function introduction() gives string:
+        give name + ", aged " + string(age)
+
+    function birthday():
+        age = age + 1
+
+people = []
+
+first = Person()
+first.name = "Alex"
+first.age = 16
+people.add(first)
+
+second = Person()
+second.name = "Sam"
+second.age = 21
+people.add(second)
+
+for each person in people:
+    person.greet()
+    out(person.introduction())
+
+first.birthday()
+out("After a birthday:", first.introduction())
+out(first)

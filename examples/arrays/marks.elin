@@ -1,0 +1,16 @@
+# Reading numbers into an array and working things out from it.
+use math
+
+marks = []
+repeat 5 times:
+    marks.add(integer(in("Enter a mark: ")))
+
+total = 0
+for each mark in marks:
+    total = total + mark
+
+out("Marks:  ", marks)
+out("Total:  ", total)
+out("Average:", total / marks.length())
+out("Highest:", math.largest(marks))
+out("Lowest: ", math.smallest(marks))

@@ -1,0 +1,7 @@
+# Reads a number and says whether it is odd or even.
+number = integer(in("Enter a number: "))
+
+if number is divisible by 2:
+    out("Even")
+else:
+    out("Odd")

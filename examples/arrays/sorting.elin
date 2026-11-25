@@ -1,0 +1,23 @@
+# Sorting an array the long way, so the loops are visible.
+numbers = [5, 2, 8, 1, 4, 7]
+
+for i from 0 to numbers.length() - 2:
+    for j from 0 to numbers.length() - 2 - i:
+        if numbers[j] > numbers[j + 1]:
+            hold = numbers[j]
+            numbers[j] = numbers[j + 1]
+            numbers[j + 1] = hold
+
+out("Sorted:", numbers)
+
+wanted = 8
+found = false
+for each number in numbers:
+    if number is equal to wanted:
+        found = true
+
+if found:
+    out(string(wanted) + " is in the list")
+
+if 9 is not in numbers:
+    out("9 is not")

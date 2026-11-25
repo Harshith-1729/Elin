@@ -1,0 +1,21 @@
+# try and catch, so a mistyped number does not stop the program.
+function ask_for_number(question) gives integer:
+    repeat until false:
+        try:
+            give integer(in(question))
+        catch ValueError:
+            out("That is not a whole number. Try again.")
+
+age = ask_for_number("How old are you? ")
+out("Next year you will be", age + 1)
+
+try:
+    numbers = [1, 2, 3]
+    out(numbers[9])
+catch IndexError:
+    out("There is no tenth item.")
+
+try:
+    out(1 / 0)
+catch ZeroDivisionError:
+    out("Cannot divide by zero.")

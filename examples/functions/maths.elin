@@ -1,0 +1,31 @@
+# Functions, with and without a value to give back.
+use math
+
+function add(a: integer, b: integer) gives integer:
+    give a + b
+
+function greet(name):
+    out("Hello, " + name)
+
+function is_prime(n) gives boolean:
+    if n is less than 2:
+        give false
+    for d from 2 to n - 1:
+        if n is divisible by d:
+            give false
+    give true
+
+function average(numbers) gives decimal:
+    total = 0
+    for each number in numbers:
+        total = total + number
+    give total / numbers.length()
+
+greet("Sam")
+out("3 + 4 =", add(3, 4))
+out("Average:", average([3, 5, 8, 10]))
+out("Square root of 144:", math.sqrt(144))
+
+for i from 1 to 20:
+    if is_prime(i):
+        out(i, "is prime")

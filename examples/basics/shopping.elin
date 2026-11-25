@@ -1,0 +1,15 @@
+# Variables, types and arithmetic.
+use math
+
+name: string = "Alex"
+price: decimal = 2.50
+count: integer = 4
+member: boolean = true
+
+total = price * count
+if member:
+    total = total * 0.9
+
+out("Customer: " + name)
+out("Items:", count)
+out("Total:", math.round(total, 2))
