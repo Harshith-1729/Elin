@@ -13,7 +13,7 @@ Odd
 ## Status
 
 Every section of the handbook runs, including the complete example from
-section 27, which is part of the test suite. 396 tests pass.
+section 27, which is part of the test suite. 498 tests pass.
 
 | Handbook section | State |
 |---|---|
@@ -23,7 +23,7 @@ section 27, which is part of the test suite. 396 tests pass.
 | 14–15 arrays, `.add()` `.remove()` `.length()`, field vs method vs index | working |
 | 16–20 `for each`, `for … from … to`, `while`, `repeat … times`, `repeat until` | working |
 | 21 `is in` / `is not in` | working |
-| 22 `use math` | working |
+| 22 `use math` | working — see below |
 | 23–25 `type`, fields, methods, methods that give a value | working |
 | 26 `try` / `catch`, `catch ValueError` | working |
 
@@ -123,6 +123,36 @@ try:
 catch ValueError:
     out("That is not a number.")
 ```
+
+## The math module
+
+`use math` gets you rather more than the handbook's `pi` and `sqrt`:
+
+```
+use math
+
+math.sqrt(144)          math.root(27, 3)        math.power(2, 10)
+math.log(1000)          math.log(8, 2)          math.ln(math.e)
+math.sin(x)             math.radians(180)       math.hypotenuse(3, 4)
+math.factorial(10)      math.gcd(48, 18)        math.lcm(4, 6)
+math.round(x, 2)        math.floor(x)           math.ceiling(x)
+math.smallest(list)     math.largest(list)      math.total(list)
+math.random()           math.random_between(1, 6)
+```
+
+`math.log(x)` is the **base 10** logarithm — the one written `log` in a maths
+lesson — and `math.ln(x)` is the natural one. That differs from most
+programming languages on purpose; `docs/decisions.md` §16 explains why, and
+`math.log10` tells you the Elin spelling rather than failing quietly.
+
+Impossible input is explained rather than returning a strange number:
+
+```
+math.log() has no answer for 0.
+Hint: A logarithm is only defined for numbers above zero.
+```
+
+See `examples/functions/geometry.elin` for it in use.
 
 ## Errors
 

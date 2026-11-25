@@ -24,7 +24,7 @@ from .errors import (
     ElinValueError,
     ElinZeroDivisionError,
 )
-from .modules import MODULES
+from .modules import ALIASES, MODULES
 from .parser import parse
 from .runtime import (
     BUILTIN_TYPES,
@@ -681,7 +681,7 @@ class Interpreter:
                 raise ElinNameError(
                     f"The {target.name} module has nothing called '{name}'.",
                     line=node.line, col=node.col,
-                    hint=f"It has: {', '.join(sorted(target.members))}.",
+                    hint=_module_hint(target, name),
                 )
             member = target.members[name]
             if isinstance(member, NativeFunction):
@@ -880,6 +880,17 @@ class Interpreter:
                 line=node.line, col=node.col,
                 hint=error.hint,
             ) from None
+
+
+def _module_hint(module: Module, wanted: str) -> str:
+    """Point at the Elin spelling when the name is one people reach for."""
+    instead = ALIASES.get(wanted)
+    if instead is not None and instead in module.members:
+        return f"Elin calls that {module.name}.{instead}(...)."
+    close = [name for name in sorted(module.members) if name.startswith(wanted[:3])]
+    if close:
+        return f"Did you mean {', '.join(module.name + '.' + n for n in close)}?"
+    return f"It has: {', '.join(sorted(module.members))}."
 
 
 def _written_width(node: A.Expr) -> int:

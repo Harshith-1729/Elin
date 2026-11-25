@@ -143,9 +143,7 @@ remove.
 * `\n`, `\t`, `\\`, `\"` and `\'` inside text.
 * A trailing comma in an array literal, and an array literal spread over
   several lines.
-* The `math` module beyond `pi` and `sqrt`: `e`, `abs`, `round`, `floor`,
-  `ceiling`, `power`, `smallest`, `largest`, `random`, `random_between`.
-  Names are single English words to match the rest of the language.
+* The `math` module beyond `pi` and `sqrt` — see §17 below.
 
 ## 15. Things deliberately left out
 
@@ -158,7 +156,60 @@ remove.
   backwards with a step.** None appear in the handbook. `break` and
   `continue` are the two most likely to be wanted next.
 
-## 16. Layout rules
+## 16. What `math.log` means
+
+The handbook fixes only `math.pi` and `math.sqrt`. Logarithms need a decision
+that has no safe default, because the two audiences disagree:
+
+* In a maths lesson, `log x` means **base 10** and `ln x` is the natural one.
+* In most programming languages, a bare `log` means the **natural** logarithm.
+
+**Decision:** Elin follows the maths lesson, because that is who it is for.
+
+    math.log(1000)     ->  3.0        base 10
+    math.log(8, 2)     ->  3.0        any base
+    math.ln(math.e)    ->  1.0        natural
+    math.log2(1024)    -> 10.0
+
+Someone reaching for `math.log10` is told `Elin calls that math.log(...)`,
+so the habit from another language does not silently give a wrong answer.
+
+If you would rather follow the programming convention, swap the bodies of
+`_log` and `_ln` in `modules.py` and the tests will tell you what else moved.
+
+## 17. What is in the math module
+
+Everything except `pi` and `sqrt` is a proposal. Names are plain English words
+rather than the abbreviations other languages use, which is why it is
+`math.ceiling` and not `math.ceil`, and `math.hypotenuse` rather than
+`math.hypot`. Familiar-but-wrong spellings are recognised and corrected in the
+error message rather than silently failing.
+
+| | |
+|---|---|
+| constants | `pi` `e` `tau` `infinity` |
+| roots and powers | `sqrt` `root(value, degree)` `power` `exp` |
+| logarithms | `log(value)` `log(value, base)` `ln` `log2` |
+| trigonometry | `sin` `cos` `tan` `arcsin` `arccos` `arctan` `arctan2` `degrees` `radians` `hypotenuse` |
+| whole numbers | `factorial` `gcd` `lcm` |
+| rounding | `abs` `round(value)` `round(value, places)` `floor` `ceiling` `truncate` `sign` |
+| lists of numbers | `smallest` `largest` `total` |
+| chance | `random()` `random_between(low, high)` |
+
+Two details worth knowing:
+
+* **`math.round` goes away from zero on a half**, so `round(2.5)` is `3` and
+  `round(-2.5)` is `-3` — what a maths lesson teaches. Python rounds halves to
+  the nearest even number, which surprises people.
+* **`smallest`, `largest` and `total` take either an array or several
+  numbers**, so both `math.largest(readings)` and `math.largest(3, 9, 2)`
+  work.
+
+Every one of these refuses impossible input with an explanation rather than a
+strange number: the square root of a negative, the logarithm of zero, an even
+root of a negative, `arcsin` outside -1 to 1, a factorial of a decimal.
+
+## 18. Layout rules
 
 * Tabs advance to the next multiple of four. A file that indents with **both**
   tabs and spaces is refused, because the difference is invisible.

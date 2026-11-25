@@ -1,0 +1,27 @@
+--- roots and powers
+The square root of 144 is 12.0
+The cube root of 27 is   3.0
+2 to the power of 10 is  1024
+--- logarithms
+log(1000) is             3.0
+log(8) base 2 is         3.0
+ln(e) is                 1.0
+--- how many digits does a number have?
+7 has 1 digits
+42 has 2 digits
+999 has 3 digits
+100000 has 6 digits
+--- geometry
+A circle of radius 3 has area 28.2743
+(0,0) to (3,4) is            5.0
+A 30 degree slope, 10 long, rises 5.0
+--- whole numbers
+10! is         3628800
+gcd(48, 18) is 6
+lcm(4, 6) is   12
+--- a list of numbers
+Readings: [12, 7, 19, 3, 15]
+Smallest: 3
+Largest:  19
+Total:    56
+Average:  11.2

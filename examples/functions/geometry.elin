@@ -1,0 +1,44 @@
+# The math module: roots, logarithms and trigonometry.
+use math
+
+function area_of_circle(radius) gives decimal:
+    give math.pi * math.power(radius, 2)
+
+function distance(x1, y1, x2, y2) gives decimal:
+    give math.hypotenuse(x2 - x1, y2 - y1)
+
+function opposite_side(hypotenuse, angle_in_degrees) gives decimal:
+    give hypotenuse * math.sin(math.radians(angle_in_degrees))
+
+out("--- roots and powers")
+out("The square root of 144 is", math.sqrt(144))
+out("The cube root of 27 is  ", math.root(27, 3))
+out("2 to the power of 10 is ", math.power(2, 10))
+
+out("--- logarithms")
+out("log(1000) is            ", math.log(1000))
+out("log(8) base 2 is        ", math.log(8, 2))
+out("ln(e) is                ", math.ln(math.e))
+
+out("--- how many digits does a number have?")
+for each number in [7, 42, 999, 100000]:
+    digits = math.floor(math.log(number)) + 1
+    out(number, "has", digits, "digits")
+
+out("--- geometry")
+out("A circle of radius 3 has area", math.round(area_of_circle(3), 4))
+out("(0,0) to (3,4) is           ", distance(0, 0, 3, 4))
+out("A 30 degree slope, 10 long, rises", math.round(opposite_side(10, 30), 6))
+
+out("--- whole numbers")
+out("10! is        ", math.factorial(10))
+out("gcd(48, 18) is", math.gcd(48, 18))
+out("lcm(4, 6) is  ", math.lcm(4, 6))
+
+out("--- a list of numbers")
+readings = [12, 7, 19, 3, 15]
+out("Readings:", readings)
+out("Smallest:", math.smallest(readings))
+out("Largest: ", math.largest(readings))
+out("Total:   ", math.total(readings))
+out("Average: ", math.round(math.total(readings) / readings.length(), 2))

@@ -464,6 +464,12 @@ def to_repr(value: Any) -> str:
     if isinstance(value, str):
         return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
     if isinstance(value, float):
+        if value != value:
+            return "not a number"
+        if value == float("inf"):
+            return "infinity"
+        if value == float("-inf"):
+            return "-infinity"
         return repr(value)
     if isinstance(value, int):
         return str(value)
