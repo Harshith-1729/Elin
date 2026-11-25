@@ -76,8 +76,8 @@ class TestMethods:
         assert run_one("out([3, 4, 7].length())") == "3"
 
     def test_an_unknown_method(self):
-        error = fails("numbers = [1]\nnumbers.sort()")
-        assert "An array has nothing called 'sort'" in error.message
+        error = fails("numbers = [1]\nnumbers.shuffle()")
+        assert "An array has nothing called 'shuffle'" in error.message
         assert ".add(" in (error.hint or "")
 
 

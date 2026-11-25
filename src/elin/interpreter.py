@@ -69,9 +69,23 @@ NOTHING = _Nothing()
 _NUMBERS = ("integer", "decimal")
 
 #: Methods every array understands.
-ARRAY_METHODS = ("add", "remove", "length")
+ARRAY_METHODS = ("add", "remove", "length", "insert", "contains", "sort")
 #: Methods every piece of text understands.
-STRING_METHODS = ("length",)
+STRING_METHODS = ("length", "split", "trim", "replace", "upper", "lower")
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _text_argument(value: Any, function: str, position: str) -> str:
+    if not isinstance(value, str):
+        raise ElinTypeError(
+            f"The {position} for .{function} has to be text, but this is "
+            f"{a(type_name(value))}.",
+            hint='Put the text in quotes, such as "a".',
+        )
+    return value
 
 
 class Interpreter:
@@ -702,7 +716,8 @@ class Interpreter:
             raise ElinNameError(
                 f"An array has nothing called '{name}'.",
                 line=node.line, col=node.col,
-                hint="Arrays have .add(...), .remove(...) and .length().",
+                hint="Arrays have .add(...), .remove(...), .insert(...), "
+                     ".contains(...), .sort() and .length().",
             )
         if isinstance(target, str):
             if name in STRING_METHODS:
@@ -711,7 +726,8 @@ class Interpreter:
             raise ElinNameError(
                 f"Text has nothing called '{name}'.",
                 line=node.line, col=node.col,
-                hint="Text has .length().",
+                hint="Text has .length(), .split(...), .trim(), "
+                     ".replace(...), .upper() and .lower().",
             )
         raise ElinTypeError(
             f"{a(type_name(target))} has no fields or functions.",
@@ -744,9 +760,69 @@ class Interpreter:
                     hint="Check with 'is in' first.",
                 )
             return NativeFunction("remove", ("value",), remove, 1, 1, gives_value=False)
+        if name == "insert":
+            def insert(position: Any, value: Any) -> None:
+                if isinstance(position, bool) or not isinstance(position, int):
+                    raise ElinTypeError(
+                        f"The position for .insert has to be a whole number, but this is "
+                        f"{a(type_name(position))}.",
+                        hint="Use integer(...) if you need to convert it.",
+                    )
+                if position < 0 or position > len(array.items):
+                    raise ElinIndexError(
+                        f"Position {position} is outside this array, which has "
+                        f"{len(array.items)} item{'' if len(array.items) == 1 else 's'}.",
+                        hint=f"Positions run from 0 to {len(array.items)}. The new item "
+                             "goes in front of the item at that position.",
+                    )
+                array.items.insert(position, value)
+            return NativeFunction("insert", ("position", "value"), insert, 2, 2, gives_value=False)
+        if name == "contains":
+            return NativeFunction(
+                "contains", ("value",),
+                lambda value: any(self._equal(value, item) for item in array.items), 1, 1,
+            )
+        if name == "sort":
+            def sort() -> None:
+                items = array.items
+                if all(_is_number(item) for item in items) or all(isinstance(item, str) for item in items):
+                    items.sort()
+                    return
+                raise ElinTypeError(
+                    "This array cannot be sorted because it mixes numbers and text.",
+                    hint="Sort an array that holds only numbers, or only text.",
+                )
+            return NativeFunction("sort", (), sort, 0, 0, gives_value=False)
         return NativeFunction("length", (), lambda: len(array), 0, 0)
 
     def _string_method(self, text: str, name: str) -> NativeFunction:
+        if name == "split":
+            def split(separator: Any) -> ElinArray:
+                separator = _text_argument(separator, "split", "separator")
+                if separator == "":
+                    raise ElinValueError(
+                        "The separator for .split cannot be empty.",
+                        hint='Split on something such as a space, " " or a comma, ",".',
+                    )
+                return ElinArray(text.split(separator))
+            return NativeFunction("split", ("separator",), split, 1, 1)
+        if name == "trim":
+            return NativeFunction("trim", (), lambda: text.strip(), 0, 0)
+        if name == "replace":
+            def replace(old: Any, new: Any) -> str:
+                old = _text_argument(old, "replace", "old text")
+                new = _text_argument(new, "replace", "new text")
+                if old == "":
+                    raise ElinValueError(
+                        "The text to replace cannot be empty.",
+                        hint='Give the text to find, such as "cat".',
+                    )
+                return text.replace(old, new)
+            return NativeFunction("replace", ("old", "new"), replace, 2, 2)
+        if name == "upper":
+            return NativeFunction("upper", (), lambda: text.upper(), 0, 0)
+        if name == "lower":
+            return NativeFunction("lower", (), lambda: text.lower(), 0, 0)
         return NativeFunction("length", (), lambda: len(text), 0, 0)
 
     def call(self, callee: Any, args: list[Any], node: A.Node) -> Any:

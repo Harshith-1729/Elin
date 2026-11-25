@@ -20,7 +20,7 @@ section 27, which is part of the test suite. 498 tests pass.
 | 2–8 comments, variables, types, arithmetic, strings, `out`/`in`, conversion | working |
 | 9–10 functions, `gives`, `give`, every call uses `()` | working |
 | 11–13 `if` / `else if` / `else`, comparisons in symbols **and** English, `and` / `or` / `not` | working |
-| 14–15 arrays, `.add()` `.remove()` `.length()`, field vs method vs index | working |
+| 14–15 arrays, `.add()` `.insert()` `.remove()` `.contains()` `.sort()` `.length()`, text `.split()` `.trim()` `.replace()` `.upper()` `.lower()`, field vs method vs index | working |
 | 16–20 `for each`, `for … from … to`, `while`, `repeat … times`, `repeat until` | working |
 | 21 `is in` / `is not in` | working |
 | 22 `use math` | working — see below |
@@ -91,6 +91,13 @@ numbers = [3, 4, 7, 12]
 numbers.add(5)
 out(numbers[0], numbers.length())
 
+numbers.insert(0, 1)              # put 1 in front of the first item
+out(numbers.contains(7))          # true or false
+numbers.sort()
+
+words = "red, green, blue".split(", ")
+out(words[0].upper())
+
 for each number in numbers:
     if number is divisible by 2:
         out(number)
@@ -153,6 +160,32 @@ Hint: A logarithm is only defined for numbers above zero.
 ```
 
 See `examples/functions/geometry.elin` for it in use.
+
+## Methods on arrays and text
+
+A method belongs to the value it is called on, and is written with a dot and
+brackets:
+
+| On an array | What it does |
+|---|---|
+| `.add(value)` | adds a value to the end |
+| `.insert(position, value)` | puts a value in front of the item at `position` (0 to the length) |
+| `.remove(value)` | removes the first matching value |
+| `.contains(value)` | `true` if the value is in the array |
+| `.sort()` | sorts all numbers, or all text, in place |
+| `.length()` | how many items there are |
+
+| On text | What it does |
+|---|---|
+| `.length()` | how many characters there are |
+| `.split(separator)` | an array of the pieces between each separator |
+| `.trim()` | removes spaces from both ends |
+| `.replace(old, new)` | swaps every `old` for `new` |
+| `.upper()` and `.lower()` | changes the case |
+
+An array that mixes numbers and text cannot be sorted, and the separator for
+`.split` and the text to find for `.replace` cannot be empty. Elin's error
+message says which rule was broken.
 
 ## Errors
 
