@@ -12,9 +12,6 @@ Odd
 
 ## Status
 
-Every section of the handbook runs, including the complete example from
-section 27, which is part of the test suite. 498 tests pass.
-
 | Handbook section | State |
 |---|---|
 | 2–8 comments, variables, types, arithmetic, strings, `out`/`in`, conversion | working |
@@ -26,15 +23,6 @@ section 27, which is part of the test suite. 498 tests pass.
 | 22 `use math` | working — see below |
 | 23–25 `type`, fields, methods, methods that give a value | working |
 | 26 `try` / `catch`, `catch ValueError` | working |
-
-The handbook's keyword list is missing the words the English comparisons need
-(`equal`, `greater`, `less`, `than`, `at`, `least`, `most`, `divisible`, `by`)
-even though section 27 uses `is divisible by`. They are recognised only
-directly after `is`, so a program can still call a variable `least` or `by`.
-
-`docs/decisions.md` lists everything the handbook left open and what this
-implementation does about it — worth a read, since some of it is yours to
-overrule.
 
 ## Install
 
