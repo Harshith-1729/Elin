@@ -27,7 +27,7 @@ Odd
 ## Install
 
 ```bash
-git clone <this repo>
+git clone https://github.com/Harshith-1729/Elin.git
 cd elin
 python3 -m venv .venv
 source .venv/bin/activate
