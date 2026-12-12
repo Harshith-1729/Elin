@@ -1,7 +1,6 @@
 # Elin
 
-An interpreter for **Elin** — a beginner-friendly, English-inspired language —
-built from the Syntax Handbook, draft 0.3.
+An interpreter for **Elin** — a beginner-friendly, English-inspired language.
 
 ```
 $ elin run examples/basics/odd_even.elin
