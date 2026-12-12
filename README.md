@@ -9,20 +9,6 @@ Enter a number: 17
 Odd
 ```
 
-## Status
-
-| Handbook section | State |
-|---|---|
-| 2–8 comments, variables, types, arithmetic, strings, `out`/`in`, conversion | working |
-| 9–10 functions, `gives`, `give`, every call uses `()` | working |
-| 11–13 `if` / `else if` / `else`, comparisons in symbols **and** English, `and` / `or` / `not` | working |
-| 14–15 arrays, `.add()` `.insert()` `.remove()` `.contains()` `.sort()` `.length()`, text `.split()` `.trim()` `.replace()` `.upper()` `.lower()`, field vs method vs index | working |
-| 16–20 `for each`, `for … from … to`, `while`, `repeat … times`, `repeat until` | working |
-| 21 `is in` / `is not in` | working |
-| 22 `use math` | working — see below |
-| 23–25 `type`, fields, methods, methods that give a value | working |
-| 26 `try` / `catch`, `catch ValueError` | working |
-
 ## Install
 
 ```bash
